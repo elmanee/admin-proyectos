@@ -1,0 +1,45 @@
+# IaC de los servicios existentes. Solo planes gratuitos.
+# TiDB Cloud es una dependencia externa; sus credenciales se conservan en Render.
+version: "1"
+projects:
+  - name: My project
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: admin-proyectos-back
+            runtime: docker
+            repo: https://github.com/elmanee/admin-proyectos
+            branch: main
+            plan: free
+            region: oregon
+            rootDir: Ejercicio5MyAPIGestor
+            dockerContext: .
+            dockerfilePath: Dockerfile
+            healthCheckPath: /healthz
+            autoDeployTrigger: commit
+            envVars:
+              - key: SPRING_PROFILES_ACTIVE
+                value: tidb
+              - key: DB_URL
+                sync: false
+              - key: DB_USER
+                sync: false
+              - key: DB_PASSWORD
+                sync: false
+services:
+  - type: web
+    name: admin-proyectos-front
+    runtime: docker
+    repo: https://github.com/elmanee/admin-proyectos
+    branch: main
+    plan: free
+    region: oregon
+    rootDir: Ejercicio5Cliente
+    dockerContext: .
+    dockerfilePath: Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: API_URL
+        value: https://admin-proyectos-back.onrender.com
