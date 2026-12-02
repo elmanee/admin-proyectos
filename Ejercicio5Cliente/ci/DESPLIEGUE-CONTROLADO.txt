@@ -1,0 +1,45 @@
+DESPLIEGUE EN RENDER CONDICIONADO POR JENKINS
+
+El job gestor-release consulta main cada dos minutos. Fija un SHA y ejecuta
+gestor-frontend, gestor-backend y gestor-database con GIT_COMMIT_SHA igual a ese SHA.
+Cada job hace checkout del commit solicitado y publica VERIFIED_SHA en su entorno.
+El coordinador exige tres resultados SUCCESS y tres VERIFIED_SHA coincidentes.
+Si una verificacion falla, no se ejecuta la etapa de entrega.
+
+Antes de entregar se comprueba que main todavia apunta al SHA aprobado. Si cambio,
+se detiene esa liberacion y la siguiente consulta procesa la nueva version.
+deploy-render.cjs valida de nuevo las tres aprobaciones y los destinos de los hooks.
+Envia ref=<SHA aprobado> a los dos Deploy Hooks. No usa el ultimo commit sin verificar.
+Los secretos se obtienen de Jenkins Credentials:
+  gestor-render-back-hook
+  gestor-render-front-hook
+No deben incluirse en Git, capturas, argumentos de consola ni archivos de evidencia.
+
+Los tres jobs individuales conservan ejecucion manual para diagnostico. La consulta
+automatica se concentra en gestor-release para evitar verificaciones duplicadas.
+
+RENDER E INFRAESTRUCTURA
+Ambos servicios usan Auto-Deploy Off, tambien declarado en render.yaml.
+El Blueprint conserva los recursos existentes y tiene Auto Sync No. Las modificaciones
+de infraestructura se revisan y sincronizan manualmente; no se aplican con cada push.
+Una sincronizacion manual de infraestructura puede provocar un nuevo despliegue y
+debe tratarse como una operacion de administracion separada del flujo de codigo.
+
+EVIDENCIA DE LIBERACION
+El coordinador archiva release-evidence/approved-release.json con SHA y numeros de
+los tres builds, y render-deployments.json con los identificadores devueltos por Render.
+SUCCESS del coordinador confirma verificaciones y solicitudes aceptadas por Render;
+el estado Live final se comprueba en Render. Un fallo de compilacion o calidad impide
+las solicitudes de despliegue. Los dos despliegues no son una transaccion atomica:
+si Render acepta uno y falla el otro, se conservan los IDs y se debe revisar Render.
+Jenkins debe estar encendido junto con Docker, SonarQube y la MariaDB CI gestor_ci.
+
+PRUEBAS
+node --test tests/deploy-render.test.cjs
+Las pruebas simulan respuestas HTTP: nunca utilizan hooks reales ni despliegan.
+Verifican bloqueo ante checks fallidos o ausentes, SHA distinto y destino incorrecto,
+ademas del uso del SHA aprobado y la ausencia de secretos en la evidencia.
+
+REFERENCIAS
+https://render.com/docs/deploy-hooks
+https://www.jenkins.io/doc/pipeline/steps/pipeline-build-step/

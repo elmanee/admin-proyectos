@@ -1,13 +1,30 @@
 pipeline {
     agent any
     tools { jdk 'JDK21'; maven 'Maven3.9.11' }
-    options { timestamps(); disableConcurrentBuilds(); timeout(time: 30, unit: 'MINUTES') }
+    options { timestamps(); disableConcurrentBuilds(); skipDefaultCheckout(); timeout(time: 30, unit: 'MINUTES') }
+    parameters { string(name: 'GIT_COMMIT_SHA', defaultValue: '', description: 'SHA completo solicitado por gestor-release; vacio ejecuta main.') }
     environment {
         SONAR_HOST_URL = 'http://host.docker.internal:9000'
         DB_CI_URL = 'jdbc:mariadb://host.docker.internal:13307/gestor_ci'
     }
     stages {
-        stage('Checkout') { steps { checkout scm } }
+        stage('Checkout') {
+            steps {
+                checkout scm
+                script {
+                    def pinned = (params.GIT_COMMIT_SHA ?: '').trim()
+                    if (pinned) {
+                        if (!(pinned ==~ /[a-f0-9]{40}/)) { error('GIT_COMMIT_SHA debe ser un SHA completo.') }
+                        withEnv(["PINNED_SHA=${pinned}"]) {
+                            sh 'git checkout --detach "$PINNED_SHA"'
+                        }
+                    }
+                    env.VERIFIED_SHA = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
+                    if (pinned && env.VERIFIED_SHA != pinned) { error('El checkout no coincide con el commit solicitado.') }
+                    echo "Commit verificado: ${env.VERIFIED_SHA}"
+                }
+            }
+        }
         stage('Java 21 y Maven') { steps { sh 'java -version; mvn -version' } }
         stage('Pruebas y cobertura') { steps { dir('Ejercicio5Cliente') { sh 'mvn -B -ntp clean verify' } } }
         stage('Pruebas JavaScript') { steps { dir('Ejercicio5Cliente') {

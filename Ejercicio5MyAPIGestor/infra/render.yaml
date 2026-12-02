@@ -14,7 +14,7 @@ services:
     rootDir: Ejercicio5MyAPIGestor
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    autoDeployTrigger: commit
+    autoDeployTrigger: "off"
     healthCheckPath: /healthz
     envVars:
       - key: SPRING_PROFILES_ACTIVE
@@ -38,7 +38,7 @@ services:
     rootDir: Ejercicio5Cliente
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    autoDeployTrigger: commit
+    autoDeployTrigger: "off"
     healthCheckPath: /healthz
     envVars:
       - key: API_URL

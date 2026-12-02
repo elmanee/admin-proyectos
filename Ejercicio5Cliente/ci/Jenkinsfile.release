@@ -1,0 +1,77 @@
+pipeline {
+    agent none
+    options { timestamps(); disableConcurrentBuilds(); skipDefaultCheckout(); timeout(time: 60, unit: 'MINUTES') }
+    triggers { pollSCM('H/2 * * * *') }
+    stages {
+        stage('Fijar commit de main') {
+            agent any
+            steps {
+                checkout scm
+                script {
+                    env.RELEASE_SHA = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
+                    currentBuild.description = "Commit ${env.RELEASE_SHA.take(12)}"
+                }
+            }
+        }
+        stage('Verificar el mismo commit') {
+            parallel {
+                stage('Frontend') {
+                    steps { script {
+                        def run = build job: 'gestor-frontend', parameters: [string(name: 'GIT_COMMIT_SHA', value: env.RELEASE_SHA)], wait: true, propagate: true
+                        if (run.result != 'SUCCESS' || run.buildVariables.VERIFIED_SHA != env.RELEASE_SHA) {
+                            error('Frontend no acredito el commit solicitado; no se desplegara.')
+                        }
+                        env.FRONTEND_BUILD = "${run.number}"
+                    } }
+                }
+                stage('Backend') {
+                    steps { script {
+                        def run = build job: 'gestor-backend', parameters: [string(name: 'GIT_COMMIT_SHA', value: env.RELEASE_SHA)], wait: true, propagate: true
+                        if (run.result != 'SUCCESS' || run.buildVariables.VERIFIED_SHA != env.RELEASE_SHA) {
+                            error('Backend no acredito el commit solicitado; no se desplegara.')
+                        }
+                        env.BACKEND_BUILD = "${run.number}"
+                    } }
+                }
+                stage('Base de datos') {
+                    steps { script {
+                        def run = build job: 'gestor-database', parameters: [string(name: 'GIT_COMMIT_SHA', value: env.RELEASE_SHA)], wait: true, propagate: true
+                        if (run.result != 'SUCCESS' || run.buildVariables.VERIFIED_SHA != env.RELEASE_SHA) {
+                            error('Base de datos no acredito el commit solicitado; no se desplegara.')
+                        }
+                        env.DATABASE_BUILD = "${run.number}"
+                    } }
+                }
+            }
+        }
+        stage('Solicitar despliegue del commit aprobado') {
+            agent any
+            steps {
+                checkout scm
+                sh 'git checkout --detach "$RELEASE_SHA"'
+                script {
+                    def latest = sh(script: 'git ls-remote origin refs/heads/main', returnStdout: true).trim().tokenize()[0]
+                    if (latest != env.RELEASE_SHA) {
+                        error('main ya contiene otro commit. Se omite esta version y la consulta automatica procesara la siguiente.')
+                    }
+                    def sha = env.RELEASE_SHA
+                    writeFile file: 'release-evidence/approved-release.json', text: groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                        commit: sha,
+                        checks: [
+                            [job: 'gestor-frontend', build: env.FRONTEND_BUILD, commit: sha, result: 'SUCCESS'],
+                            [job: 'gestor-backend', build: env.BACKEND_BUILD, commit: sha, result: 'SUCCESS'],
+                            [job: 'gestor-database', build: env.DATABASE_BUILD, commit: sha, result: 'SUCCESS']
+                        ]
+                    ]))
+                }
+                withCredentials([
+                    string(credentialsId: 'gestor-render-back-hook', variable: 'RENDER_BACK_HOOK'),
+                    string(credentialsId: 'gestor-render-front-hook', variable: 'RENDER_FRONT_HOOK')
+                ]) {
+                    sh '/var/jenkins_home/tools/node/bin/node Ejercicio5Cliente/ci/deploy-render.cjs release-evidence/approved-release.json'
+                }
+            }
+            post { always { archiveArtifacts artifacts: 'release-evidence/*.json', allowEmptyArchive: true } }
+        }
+    }
+}
