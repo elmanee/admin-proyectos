@@ -1,0 +1,45 @@
+# Infraestructura como Codigo (IaC) de los dos servicios existentes.
+# Blueprint Path desde la raiz del repositorio:
+# Ejercicio5MyAPIGestor/infra/render.yaml
+# TiDB Cloud es una dependencia externa: este archivo no crea la base ni sus tablas.
+# Revisar la adopcion de servicios existentes antes de aplicar el Blueprint.
+services:
+  - type: web
+    name: admin-proyectos-back
+    runtime: docker
+    plan: free
+    region: oregon
+    repo: https://github.com/elmanee/admin-proyectos
+    branch: main
+    rootDir: Ejercicio5MyAPIGestor
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: tidb
+      # Introducir los valores privados desde Render, nunca en Git.
+      # DB_URL debe usar TLS: sslMode=verify-full.
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: admin-proyectos-front
+    runtime: docker
+    plan: free
+    region: oregon
+    repo: https://github.com/elmanee/admin-proyectos
+    branch: main
+    rootDir: Ejercicio5Cliente
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_URL
+        value: https://admin-proyectos-back.onrender.com
