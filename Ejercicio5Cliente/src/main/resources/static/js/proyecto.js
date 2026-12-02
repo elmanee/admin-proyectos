@@ -290,68 +290,36 @@ function Fechas(){
 	}
 }
 
-function validarTarea(){
-    if (!$("#inputTarea").val().trim()) { $("#inputTarea").get(0).focus(); return; }
-	
-	let urlParams = new URLSearchParams(window.location.search);
-	let id = urlParams.get('id_proyecto');
-	let id_proyecto = Number(id);
-	console.log(id_proyecto);
-
-	$.ajax({
-		url : "/verificarTarea",
-		contentType:"application/json",
-		data : JSON.stringify({nombre:$("#inputTarea").val(), lista:$("#estado").val(), id_proyecto: id_proyecto}),
-		type : "POST",
-		success: function(data){
-			console.log(data);
-            let id = document.getElementById("IdProyectoURL").value;
-			let url = `proyecto?id_proyecto=${id}`;
-            window.location.href= url;}
-	})
+function guardarTareaDesdeFormulario(inputSelector, estadoSelector) {
+    const input = $(inputSelector);
+    const nombre = input.val();
+    if (!nombre.trim()) {
+        input.get(0).focus();
+        return;
+    }
+    const idProyecto = Number(new URLSearchParams(window.location.search).get('id_proyecto'));
+    $.ajax({
+        url: "/verificarTarea",
+        contentType: "application/json",
+        data: JSON.stringify({nombre: nombre, lista: $(estadoSelector).val(), id_proyecto: idProyecto}),
+        type: "POST",
+        success: function() {
+            const id = document.getElementById("IdProyectoURL").value;
+            window.location.href = `proyecto?id_proyecto=${id}`;
+        }
+    });
 }
 
-function validarTarea2(){
-    if (!$("#inputTarea2").val().trim()) { $("#inputTarea2").get(0).focus(); return; }
-	
-	let urlParams = new URLSearchParams(window.location.search);
-	let id = urlParams.get('id_proyecto');
-	let id_proyecto = Number(id);
-	console.log(id_proyecto);
-	
-	$.ajax({
-		url : "/verificarTarea",
-		contentType:"application/json",
-		data : JSON.stringify({nombre:$("#inputTarea2").val(), lista:$("#estado2").val(), id_proyecto: id_proyecto}),
-		type : "POST",
-		success: function(data){
-			console.log(data);
-            let id = document.getElementById("IdProyectoURL").value;
-			let url = `proyecto?id_proyecto=${id}`;
-            window.location.href= url;}
-	})
+function validarTarea() {
+    guardarTareaDesdeFormulario("#inputTarea", "#estado");
 }
-function validarTarea3(){
-    if (!$("#inputTarea3").val().trim()) { $("#inputTarea3").get(0).focus(); return; }
-	
-	let urlParams = new URLSearchParams(window.location.search);
-	let id = urlParams.get('id_proyecto');
-	let id_proyecto = Number(id);
-	console.log(id_proyecto);
-	
-	console.log(id);
-	
-	$.ajax({
-		url : "/verificarTarea",
-		contentType:"application/json",
-		data : JSON.stringify({nombre:$("#inputTarea3").val(), lista:$("#estado3").val(), id_proyecto: id_proyecto}),
-		type : "POST",
-		success: function(data){
-			console.log(data);
-            let id = document.getElementById("IdProyectoURL").value;
-			let url = `proyecto?id_proyecto=${id}`;
-            window.location.href= url;}
-	})
+
+function validarTarea2() {
+    guardarTareaDesdeFormulario("#inputTarea2", "#estado2");
+}
+
+function validarTarea3() {
+    guardarTareaDesdeFormulario("#inputTarea3", "#estado3");
 }
 
 function eliminarTarea(id_tarea){
