@@ -1,0 +1,59 @@
+PRUEBA CONTROLADA DE RENDIMIENTO - GESTOR
+Directorio: 20261202-230340
+Inicio UTC: 2026-12-03T05:03:42.9337981+00:00
+Fin UTC: 2026-12-03T05:05:29.9440112+00:00
+Repositorio antes de medir: 15231a396ec26035cb35b2ebaf5a7b6110136fe0
+SHA256 del escenario: 0662527DAE45FB539CE6AAEF9EC89E3EE695EC68925399C4D84AAEECD5E46ABC
+Herramienta: grafana/k6:2.4.0. Maximo 3 usuarios virtuales.
+Calentamiento excluido. Baseline 1 VU/30 s; pausa 5 s; carga gradual hasta 3 VUs/70 s.
+Solo GET /login y GET /buscarProyecto?id_proyecto=0 (consulta a TiDB sin un proyecto real).
+
+RESULTADO GLOBAL
+Duracion medida: 105.09 s; solicitudes: 248.
+Throughput completado: 2.360 solicitudes/s.
+Latencia HTTP media: 186.70 ms; p95: 265.52 ms; max: 551.74 ms.
+Latencia total observada p95: 309.70 ms.
+Errores HTTP/transporte: 0 (0.00%).
+Comprobaciones HTTP 200 y Content-Type aprobadas: 100.00%.
+
+COMPARACION POR FASE (todas las rutas)
+baseline: 44 solicitudes / 30.00 s = 1.467 req/s; p95 HTTP 266.16 ms; error 0.00%.
+controlled_load: 204 solicitudes / 70.00 s = 2.914 req/s; p95 HTTP 262.27 ms; error 0.00%.
+
+POR RUTA (toda la prueba)
+backend_database_lookup: 124 solicitudes; p95 HTTP 283.22 ms; p95 total cliente 323.00 ms; error 0.00%.
+frontend_login: 124 solicitudes; p95 HTTP 237.56 ms; p95 total cliente 262.25 ms; error 0.00%.
+
+RECURSOS OBSERVADOS DURANTE LA VENTANA
+frontend: CPU JVM maxima muestreada 34.44%.
+backend: CPU JVM maxima muestreada 29.96%.
+backend: heap JVM maximo muestreado 45.56 MiB.
+frontend: heap JVM maximo muestreado 29.57 MiB.
+backend: probe_success entre 1 y 1 (1 = disponible).
+frontend: probe_success entre 1 y 1 (1 = disponible).
+
+INTERPRETACION DE ESTA EJECUCION
+El throughput de la fase gradual fue 1.99 veces el baseline.
+El p95 paso de 266.16 a 262.27 ms; esta diferencia pequena no demuestra una mejora de rendimiento.
+La comparacion describe un usuario frente a una mezcla gradual de uno a tres, no tres usuarios constantes.
+No hubo errores en las solicitudes medidas.
+
+REVISION
+Umbrales fijados antes de ejecutar: p95 HTTP <3000 ms; errores <1%; comprobaciones >99%.
+Umbrales: CUMPLIDOS
+Codigo k6: 0; reinicio entre snapshots: False.
+p95 significa que 95% de las muestras tardaron como maximo ese tiempo.
+El throughput global incluye la pausa de 5 s. Por fase usa la ventana programada, extendida si una ultima solicitud termino durante graceful stop.
+La latencia HTTP excluye DNS/TCP/TLS; la latencia total del cliente los incluye cuando se abre una conexion.
+
+LIMITES
+Esta carga pequena y breve NO determina capacidad maxima, escalabilidad ni un SLA.
+No incluye navegador/assets, autenticacion, escrituras ni lecturas de proyectos existentes.
+La consulta de ID 0 recorre backend y base de datos, con resultado inexistente.
+El calentamiento, la red externa y el plan Render Free influyen en el resultado.
+Los recursos son muestras de Prometheus, no una medida continua de todos los picos.
+CPU corresponde al proceso JVM; memoria corresponde al heap JVM.
+
+FUENTES
+https://grafana.com/docs/k6/latest/using-k6/metrics/reference/
+https://grafana.com/docs/k6/latest/using-k6/thresholds/

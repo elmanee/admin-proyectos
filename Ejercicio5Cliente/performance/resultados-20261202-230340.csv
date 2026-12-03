@@ -1,0 +1,10 @@
+﻿phase,endpoint,requests,window_seconds,throughput_requests_per_second,successful_requests_per_second,http_errors,http_error_percent,http_average_ms,http_p50_ms,http_p95_ms,http_max_ms,client_p95_ms,checks_pass_percent
+baseline,backend_database_lookup,22,30,0.733,0.733,0,0.0,234.935,226.12,283.932,334.558,331.55,100.0
+baseline,frontend_login,22,30,0.733,0.733,0,0.0,154.49,147.12,215.428,266.393,263.55,100.0
+baseline,todos,44,30,1.467,1.467,0,0.0,194.712,208.736,266.161,334.558,326.65,100.0
+controlled_load,backend_database_lookup,102,70,1.457,1.457,0,0.0,218.728,211.118,272.961,367.307,320.55,100.0
+controlled_load,frontend_login,102,70,1.457,1.457,0,0.0,151.207,139.0,239.144,551.742,239.05,100.0
+controlled_load,todos,204,70,2.914,2.914,0,0.0,184.968,190.761,262.266,551.742,273.55,100.0
+global,backend_database_lookup,124,105.086,1.18,1.18,0,0.0,221.604,214.915,283.217,367.307,323.0,100.0
+global,frontend_login,124,105.086,1.18,1.18,0,0.0,151.789,139.477,237.559,551.742,262.25,100.0
+global,todos,248,105.086,2.36,2.36,0,0.0,186.696,192.022,265.516,551.742,309.7,100.0

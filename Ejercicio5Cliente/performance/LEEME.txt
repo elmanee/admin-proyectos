@@ -1,0 +1,59 @@
+PRUEBA CONTROLADA DE RENDIMIENTO
+
+Ejecutar desde Ejercicio5Cliente con Docker Desktop encendido:
+  ./performance/Ejecutar.ps1
+  python performance/Analizar.py
+
+Analizar.py genera RESULTADOS.txt, results.csv y analysis.json en el ultimo
+directorio de ejecucion. Tambien acepta un directorio especifico como argumento.
+Comprueba el conteo y el p95 contra el resumen original de k6.
+
+Herramienta: imagen oficial grafana/k6:2.4.0, ejecucion local, sin k6 Cloud.
+La prueba no se ejecuta con cada commit y no modifica datos.
+
+Escenarios:
+- Calentamiento HTTP separado para despertar Render Free, excluido de las muestras.
+- Baseline: 1 usuario virtual durante 30 segundos.
+- A los 35 segundos: carga gradual de 1 a 2 y luego 3 usuarios; 70 segundos.
+- Cada usuario hace dos GET secuenciales y espera 1 segundo entre iteraciones.
+- Maximo: 3 usuarios concurrentes; timeout de 5 segundos por solicitud.
+- Cancelacion automatica si la tasa global de errores supera 5% tras 30 segundos.
+
+Rutas:
+- Frontend GET /login: renderizado del HTML de acceso.
+- Backend GET /buscarProyecto?id_proyecto=0: consulta por ID inexistente a TiDB.
+  El ID 0 permite ejercitar el acceso a base de datos sin leer un proyecto real.
+  El contrato actual responde 200 con un objeto vacio si no existe el proyecto.
+
+Resultados en evidencias/rendimiento/<fecha-hora>/:
+- execution.json: version del repositorio, horario, imagen y codigo de salida.
+- warmup.json: calentamiento medido por separado.
+- k6-summary.json: estadisticas agregadas y umbrales.
+- k6-samples.jsonl: muestras temporales sin cuerpos de respuesta.
+- console.txt: salida de k6.
+- monitor-before.json y monitor-after.json: CPU, heap, uptime y disponibilidad.
+
+Metricas:
+- http_req_duration: envio + espera + recepcion HTTP; NO incluye DNS/TCP/TLS.
+- client_latency: tiempo total observado alrededor de la solicitud, incluyendo
+  la preparacion de conexion cuando corresponda.
+- p95: 95% de las muestras quedan por debajo de ese tiempo.
+- Throughput: solicitudes completadas / segundos de la ventana observada.
+- http_req_failed: respuestas distintas de 200 y errores de transporte.
+- checks: tambien comprueban HTML/JSON esperado mediante Content-Type.
+
+Los criterios p95 HTTP <3000 ms y errores <1% se fijan antes de la ejecucion
+como referencia para esta demostracion. No son un SLA ni garantizan el resultado.
+Conservar los resultados aunque algun umbral no se cumpla.
+
+Alcance y limites:
+Es una prueba pequena, desde esta PC hacia Render, con servicios calentados.
+No determina la capacidad maxima. No simula navegador, descarga de assets,
+login real, escrituras, listados grandes ni proyectos existentes. No realizar
+despliegues durante la ventana medida. El ID inexistente consulta la base pero
+no representa todos los patrones de lectura de la aplicacion.
+
+Fuentes:
+https://grafana.com/docs/k6/latest/using-k6/metrics/reference/
+https://grafana.com/docs/k6/latest/using-k6/thresholds/
+https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/
