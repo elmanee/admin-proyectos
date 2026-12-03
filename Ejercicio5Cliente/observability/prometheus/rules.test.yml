@@ -1,0 +1,76 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - name: disponibilidad-falla-y-se-recupera
+    interval: 1m
+    input_series:
+      - series: 'probe_success{job="gestor-availability",service="frontend"}'
+        values: '0 0 0 0 0 1 1 1'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: GestorUnavailable
+        exp_alerts:
+          - exp_labels: {job: gestor-availability, service: frontend, severity: critical}
+            exp_annotations:
+              summary: frontend no responde correctamente
+              action: Revisar salud, eventos y logs en Render.
+      - eval_time: 6m
+        alertname: GestorUnavailable
+        exp_alerts: []
+  - name: metricas-no-disponibles
+    interval: 1m
+    input_series:
+      - series: 'up{job="gestor-apps",service="backend"}'
+        values: '0x6'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: GestorMetricsUnavailable
+        exp_alerts:
+          - exp_labels: {job: gestor-apps, service: backend, severity: warning}
+            exp_annotations:
+              summary: No se pueden recoger metricas de backend
+              action: Revisar METRICS_TOKEN, despliegue y conectividad.
+  - name: cpu-alta-sostenida
+    interval: 1m
+    input_series:
+      - series: 'process_cpu_usage{job="gestor-apps",service="frontend"}'
+        values: '0.9x8'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: GestorHighCpu
+        exp_alerts:
+          - exp_labels: {job: gestor-apps, service: frontend, severity: warning}
+            exp_annotations:
+              summary: CPU del proceso alta en frontend
+              action: Revisar carga y latencia antes de cambiar el plan.
+  - name: heap-alto-sostenido
+    interval: 1m
+    input_series:
+      - series: 'jvm_memory_used_bytes{job="gestor-apps",service="backend",area="heap"}'
+        values: '90x8'
+      - series: 'jvm_memory_max_bytes{job="gestor-apps",service="backend",area="heap"}'
+        values: '100x8'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: GestorHighHeap
+        exp_alerts:
+          - exp_labels: {service: backend, severity: warning}
+            exp_annotations:
+              summary: Heap JVM por encima de 85% en backend
+              action: Revisar memoria, GC y logs de errores.
+  - name: errores-http-sostenidos
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{job="gestor-apps",service="backend",status="500"}'
+        values: '0+6x10'
+      - series: 'http_server_requests_seconds_count{job="gestor-apps",service="backend",status="200"}'
+        values: '0+54x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: GestorHttpErrors
+        exp_alerts:
+          - exp_labels: {service: backend, severity: critical}
+            exp_annotations:
+              summary: Mas de 5% de respuestas HTTP 5xx en backend
+              action: Filtrar level ERROR o status=5xx en los logs de Render.

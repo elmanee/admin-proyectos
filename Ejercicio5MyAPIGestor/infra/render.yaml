@@ -17,6 +17,8 @@ services:
     autoDeployTrigger: "off"
     healthCheckPath: /healthz
     envVars:
+      - key: METRICS_TOKEN
+        sync: false
       - key: SPRING_PROFILES_ACTIVE
         value: tidb
       # Introducir los valores privados desde Render, nunca en Git.
@@ -41,5 +43,7 @@ services:
     autoDeployTrigger: "off"
     healthCheckPath: /healthz
     envVars:
+      - key: METRICS_TOKEN
+        sync: false
       - key: API_URL
         value: https://admin-proyectos-back.onrender.com

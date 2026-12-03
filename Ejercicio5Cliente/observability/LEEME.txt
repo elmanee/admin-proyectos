@@ -1,0 +1,79 @@
+MONITOREO Y OBSERVABILIDAD DEL GESTOR
+
+Iniciar desde Ejercicio5Cliente:
+  ./observability/Preparar.ps1
+  docker compose -f observability/compose.yaml up -d
+
+Tablero: http://localhost:3000/d/gestor-observability
+Targets: http://localhost:9090/targets
+Alertas: http://localhost:9090/alerts
+
+El tablero se provisiona por codigo. Prometheus conserva hasta 7 dias / 512 MB
+de series temporales en un volumen Docker. Grafana y Prometheus solo escuchan
+en 127.0.0.1. El acceso anonimo de Grafana es exclusivamente de lectura local;
+la clave administrativa es aleatoria y se guarda fuera de Git.
+
+METRICAS
+- CPU: uso del proceso JVM (no porcentaje del limite del contenedor de Render).
+- Memoria: bytes y porcentaje de heap JVM, no RSS total del contenedor.
+- Disponibilidad: comprobacion HTTP/TLS independiente de /healthz cada 90 s.
+- Porcentaje de disponibilidad: muestras observadas, no SLA garantizado de 24 h.
+- Latencia p95 y tasa de solicitudes y errores HTTP 5xx.
+- Salud de la recoleccion: up=1 para los dos endpoints de metricas.
+
+Ambas apps incluyen Actuator y Micrometer Prometheus. Solo se expone el endpoint
+de lectura /actuator/prometheus, protegido con Authorization: Bearer <METRICS_TOKEN>.
+Si la clave no esta configurada o es incorrecta, devuelve 404. Otros endpoints
+Actuator estan cerrados. No se publican env, beans, configuracion ni heap dumps.
+
+CLAVES (NO SUBIR A GIT)
+Prometheus lee ../.secrets/observability-metrics-token mediante Docker secrets.
+El mismo valor debe estar en METRICS_TOKEN en los dos servicios de Render.
+Grafana lee ../.secrets/observability-grafana-admin. Nunca copiar estas claves
+a capturas, reportes, commits, comandos de consola ni parametros de URL.
+
+LOGS Y ERRORES
+Los logs estructurados JSON se consultan en Render > servicio > Logs, o desde
+los enlaces del tablero. Los registros http_request contienen metodo, patron
+de ruta (sin IDs concretos), estado y duracion. No incluyen Authorization,
+query string, cuerpo ni datos de usuario. Respuestas 5xx o excepciones en el
+filtro se registran con nivel ERROR; se conservan los errores originales.
+Los health checks y scrapes no llenan los logs de peticiones repetidas.
+
+ALERTAS
+Prometheus evalua cada 15 segundos:
+  GestorUnavailable: HTTP/TLS no saludable durante 3 minutos.
+  GestorMetricsUnavailable: no se recogen metricas durante 3 minutos.
+  GestorHighCpu: CPU JVM >80% durante 5 minutos.
+  GestorHighHeap: heap JVM >85% durante 5 minutos.
+  GestorHttpErrors: mas de 5% de respuestas 5xx durante 3 minutos.
+Los estados pending/firing se consultan en Prometheus y el tablero Grafana.
+Render tiene notificaciones Email / Only failure notifications para ambos
+servicios: avisa por fallos de build/deploy y por servicio no saludable.
+Los umbrales de CPU/heap/5xx generan alertas en el tablero; no envian correo.
+
+PRUEBAS SIN AFECTAR PRODUCCION
+  docker compose -f observability/compose.yaml run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yml
+  docker compose -f observability/compose.yaml run --rm --no-deps --entrypoint promtool prometheus test rules /etc/prometheus/rules.test.yml
+Las pruebas simulan las cinco condiciones y recuperacion de disponibilidad.
+No apagar ni sobrecargar los servicios reales para probar alertas.
+Las pruebas Java MetricsEndpointTest y TelemetryFilterTest verifican metricas
+reales, acceso autorizado, denegacion de secretos y propagacion de excepciones.
+
+LIMITES OPERATIVOS
+Esta instalacion de Prometheus y Grafana funciona mientras tu PC y Docker estan
+encendidos. Las notificaciones nativas de Render siguen funcionando en la nube.
+Las instancias Free pueden dormir por inactividad; estos scrapes las consultan
+regularmente y consumen horas del plan gratis (750 horas por workspace/mes).
+Con dos servicios activos todo el dia, esas horas pueden agotarse antes de fin
+de mes. Para una demostracion, iniciar el colector cuando se vaya a observar y
+detenerlo despues: docker compose -f observability/compose.yaml stop
+No se contrato ningun plan de pago.
+
+FUENTES
+https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html
+https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/
+https://grafana.com/docs/grafana/latest/administration/provisioning/
+https://render.com/docs/notifications
+https://render.com/docs/free
