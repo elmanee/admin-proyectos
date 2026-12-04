@@ -79,8 +79,10 @@ Los reportes originales conservan la fecha y el alcance de cada escaneo.
 Se detectaron tres contraseñas antiguas en el dump versionado. La corrección
 elimina todos sus INSERT y mantiene seis tablas. La nueva política evita volver
 a publicar datos SQL de usuarios, archivos privados y firmas de credenciales
-conocidas. No sustituye a Trivy ni a una auditoría completa. La limpieza del árbol
-actual no borra copias de commits anteriores; [estado de seguridad](SEGURIDAD.md).
+conocidas. No sustituye a Trivy ni a una auditoría completa. Sanear el árbol
+actual no borraba los commits anteriores. Después se autorizó y aplicó la limpieza
+de main con respaldo y protección frente a cambios concurrentes, conservando el
+árbol actual; [estado de seguridad](SEGURIDAD.md).
 
 ## Monitoreo, errores y alertas
 

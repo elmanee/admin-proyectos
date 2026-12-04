@@ -12,14 +12,23 @@ versionados y firmas de tokens/llaves conocidas. Se ejecuta antes de los tres
 jobs. Los tests comprueban bloqueos y excepciones de archivos de ejemplo.
 Es una política preventiva acotada; Trivy y SonarQube continúan vigentes.
 
-## Historial pendiente
+## Historial saneado con autorización
 
-La versión antigua del dump se añadió en el commit histórico de incorporación. Sanear HEAD no
-borra el blob de commits previos. No se presenta este hallazgo como cerrado
-en el historial. Para eliminarlo de la rama publicada hace falta una reescritura
-revisada, respaldo privado y actualización forzada con protección frente a
-cambios concurrentes. Esto cambia hashes y requiere conservar la correspondencia
-con las evidencias históricas. No debe ejecutarse sin autorización expresa.
+El 4 de diciembre se autorizó y aplicó la limpieza de la rama main publicada.
+Se ensayó primero en una copia aislada, se verificaron respaldos privados y se
+publicó con force-with-lease contra el SHA aprobado, para no sobrescribir un
+cambio concurrente. Se mapearon 24 commits y se revisaron los dos blobs del dump
+alcanzables desde las ramas de trabajo: ninguno conserva filas de usuarios.
+
+El árbol actual antes y después de reescribir fue idéntico. No se eliminaron
+servicios Render ni se ejecutó SQL contra TiDB. Las referencias locales de
+trabajo se alinearon; los checkpoints privados internos de Codex no se publican
+ni se alteraron. Jenkins se detuvo durante la sustitución y se reactivó para
+verificar los hashes nuevos. El mapa de commits y los respaldos quedan privados.
+
+Los reportes originales conservan sus SHA y fechas como evidencia histórica;
+no se modifican retrospectivamente para hacerlos pasar por ejecuciones nuevas.
+La correspondencia permite relacionarlos con la historia saneada.
 
 La limpieza de Git no revoca contraseñas ya conocidas ni elimina clones ajenos,
 forks o cachés del alojamiento. Si alguna cuenta real conserva esas credenciales,

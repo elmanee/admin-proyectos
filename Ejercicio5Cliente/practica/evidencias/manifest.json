@@ -18,6 +18,11 @@
       "sha256": "75056bb34555a89d33893b5a4c08734e407c8f0309ec8b1ad0aff1736bfd9e7f"
     },
     {
+      "file": "evidencias/correspondencia-sha.json",
+      "bytes": 821,
+      "sha256": "3c8d9f277c04d2ece084aa5528e47b8a861a4952db1953cd175b5e82cf035897"
+    },
+    {
       "file": "evidencias/gestor-backend-jacoco.xml",
       "bytes": 63156,
       "sha256": "f9ef24c371a3658815f6c400d49ee98be42fced67bc55c8e1ceb970bb045a68c"
@@ -66,6 +71,11 @@
       "file": "evidencias/grafana-dashboard.json",
       "bytes": 13325,
       "sha256": "c791b5f316b3f66a2dc53657577d8ed61ea10633ecbb150596c78c5b15c5b3b4"
+    },
+    {
+      "file": "evidencias/historial-saneado.json",
+      "bytes": 440,
+      "sha256": "ba13abf4f358baad9556c8e3f0b343acf5fe6e9e9d6f9310794bcdfd9cbe3de4"
     },
     {
       "file": "evidencias/historico/alertas-firing-2026-12-02.json",
@@ -174,8 +184,8 @@
     },
     {
       "file": "evidencias/saneamiento-dump.json",
-      "bytes": 361,
-      "sha256": "a52b2c968d75310ec731527f4f2ce487e99326fe3eaaf877a8168d0cdc2d0510"
+      "bytes": 392,
+      "sha256": "776aac82b0b2440c8912fd8d53842905b1c88474565f824c7a3f00245395817d"
     }
   ]
 }

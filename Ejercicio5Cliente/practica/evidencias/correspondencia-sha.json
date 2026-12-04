@@ -1,0 +1,25 @@
+{
+  "scope": "SHA originales ya presentes en las evidencias; los reportes originales no se alteran",
+  "commits": [
+    {
+      "original": "0b4bb86ac59bcdbbe5bf2065e93105e8542c7298",
+      "saneado": "9db9fc6b3bde40a8683a1842fea0daa13500b8cc"
+    },
+    {
+      "original": "15231a396ec26035cb35b2ebaf5a7b6110136fe0",
+      "saneado": "b1f9f485f12b355df0f4bf0d5ed59f98ab5045e1"
+    },
+    {
+      "original": "3a8361791a0686a456b8c365b63f077e26a00d48",
+      "saneado": "f31ddd9d55f0a10fa0c2925188228af159268882"
+    },
+    {
+      "original": "a2f04e7025bd019059106bb2f478cdf1dad09fd5",
+      "saneado": "ba2c1820cd4a79a72e1e9627186f9d39ae86ae69"
+    },
+    {
+      "original": "eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805",
+      "saneado": "1ee918b12bd72efcf96f6efae630a679a90d9af2"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "publicMainUpdated": true,
+  "previousMain": "3a8361791a0686a456b8c365b63f077e26a00d48",
+  "sanitizedMain": "f31ddd9d55f0a10fa0c2925188228af159268882",
+  "currentFilesUnchanged": true,
+  "privateBackupsVerified": true,
+  "privateCodexCheckpoints": "No modificados; no se publican.",
+  "authorized": true,
+  "dumpBlobsChecked": 2,
+  "dumpBlobsWithUserDataRemaining": 0,
+  "publishedBranch": "main"
+}

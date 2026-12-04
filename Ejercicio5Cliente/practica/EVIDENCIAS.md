@@ -20,7 +20,8 @@ convierte una prueba del 2 de diciembre en una ejecución nueva.
 
 Esta matriz no incluye portafolio de unidades I/II ni asistencia por instrucción
 del estudiante. Los porcentajes se citan como pesos del instrumento; no son
-puntos concedidos. No se marca como resuelto un hallazgo pendiente del historial.
+puntos concedidos. La limpieza autorizada del historial se documenta en SEGURIDAD.md;
+los SHA originales de reportes históricos se conservan sin alteración retrospectiva.
 
 ## Identificación de las ejecuciones
 
@@ -36,6 +37,8 @@ presentarse como escaneos nuevos de la última corrección.
 
 ## Anexos verificables
 
+- [Limpieza autorizada del historial](evidencias/historial-saneado.json).
+- [Correspondencia de SHA históricos de los reportes](evidencias/correspondencia-sha.json).
 - [evidencias/approved-release.json](evidencias/approved-release.json) (554 bytes).
 - [evidencias/cloud-http.json](evidencias/cloud-http.json) (629 bytes).
 - [evidencias/control-seguridad-jenkins.txt](evidencias/control-seguridad-jenkins.txt) (458 bytes).
