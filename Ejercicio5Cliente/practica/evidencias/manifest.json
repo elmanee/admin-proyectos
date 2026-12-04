@@ -4,18 +4,23 @@
   "files": [
     {
       "file": "evidencias/approved-release.json",
-      "bytes": 553,
-      "sha256": "803a370110448fa07bd0bab1c50a8ae96e772fd8eb464a6d318b414fde62de7e"
+      "bytes": 554,
+      "sha256": "11ed22426a84eb0a21eaf915435ee98d86a9949cf458cd5af3ae800edb028fd2"
     },
     {
       "file": "evidencias/cloud-http.json",
       "bytes": 629,
-      "sha256": "c6e5df05de9bd1458937271a986ff03d9e94241be2617f6117a452dc1325d2cc"
+      "sha256": "54b00b7a76d3ce94e2f95e6924899c7ebf3ae4c32a4e8f216cb1fdaadebec7ee"
+    },
+    {
+      "file": "evidencias/control-seguridad-jenkins.txt",
+      "bytes": 458,
+      "sha256": "75056bb34555a89d33893b5a4c08734e407c8f0309ec8b1ad0aff1736bfd9e7f"
     },
     {
       "file": "evidencias/gestor-backend-jacoco.xml",
-      "bytes": 63155,
-      "sha256": "24cd2ac580ee3b9c108ae635d1a9d833f26d68910c9d1db248f710223c5850e9"
+      "bytes": 63156,
+      "sha256": "f9ef24c371a3658815f6c400d49ee98be42fced67bc55c8e1ceb970bb045a68c"
     },
     {
       "file": "evidencias/gestor-backend-pruebas.json",
@@ -30,7 +35,7 @@
     {
       "file": "evidencias/gestor-database-jacoco.xml",
       "bytes": 63240,
-      "sha256": "9e1b466c2f58802679b02fba317b093afe29ebd2f173430983e26bb3c6f5ab79"
+      "sha256": "56567c66ea746e057fd224f5569fbee4368cc58abd8260fc95fcbd6d24511c60"
     },
     {
       "file": "evidencias/gestor-database-pruebas.json",
@@ -45,7 +50,7 @@
     {
       "file": "evidencias/gestor-frontend-jacoco.xml",
       "bytes": 48515,
-      "sha256": "b775bd69b6c3e5ebc4b6692bb11387dd92caca6199927ae00f3286f95178fc1b"
+      "sha256": "d3561fb3100dcb5d8deea2a9acb2ebd2cf1dcaf772dbfa68ebbc6d03652465f9"
     },
     {
       "file": "evidencias/gestor-frontend-pruebas.json",
@@ -113,9 +118,14 @@
       "sha256": "9aa4029a27b28f3c0708ecf1ed7f63818d23ed6d31c9d044a645553e20fa004a"
     },
     {
+      "file": "evidencias/javascript-verificacion.json",
+      "bytes": 211,
+      "sha256": "a268b4b73e5cc067fcf720967f1ee7618c2d4c021b00b3f80d7a0949232aa8ad"
+    },
+    {
       "file": "evidencias/jenkins-ejecuciones.json",
-      "bytes": 1729,
-      "sha256": "6a6218b3f190ff475760594dbf2ec022ff319ae1c3116ea77f886bd3991380b7"
+      "bytes": 1731,
+      "sha256": "7109be241b11eeb2d83ab25595b1629e36d2995841cb7a11bd65348b022cf763"
     },
     {
       "file": "evidencias/prometheus-alerts.json",
@@ -124,13 +134,13 @@
     },
     {
       "file": "evidencias/prometheus-targets.json",
-      "bytes": 5196,
-      "sha256": "c2d4803f090401f873275abf0329ef36f1567739df06c09c177f8c8d887d27ff"
+      "bytes": 5199,
+      "sha256": "88b4db0f3df285f1018f26490079099997d1806e4db605151582de2b16e7f0b8"
     },
     {
       "file": "evidencias/render-deployments.json",
       "bytes": 343,
-      "sha256": "ec4bc2de54ce7225cf6814f4b2709dfbbb116eb49b0fdd06ef533cdd2a3ef22a"
+      "sha256": "f4209b01eee0bbab31ce65303688dcd678a8a600c0e444160d0b44714f6b97b4"
     },
     {
       "file": "evidencias/rendimiento/execution.json",

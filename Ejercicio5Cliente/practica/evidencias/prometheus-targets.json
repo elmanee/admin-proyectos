@@ -26,8 +26,8 @@
         "scrapeUrl": "https://admin-proyectos-front.onrender.com/actuator/prometheus",
         "globalUrl": "https://admin-proyectos-front.onrender.com/actuator/prometheus",
         "lastError": "",
-        "lastScrape": "2026-12-04T20:53:10.422561447Z",
-        "lastScrapeDuration": 0.351449603,
+        "lastScrape": "2026-12-04T21:15:10.297407457Z",
+        "lastScrapeDuration": 1.093612904,
         "health": "up",
         "scrapeInterval": "1m",
         "scrapeTimeout": "15s"
@@ -56,40 +56,11 @@
         "scrapeUrl": "https://admin-proyectos-back.onrender.com/actuator/prometheus",
         "globalUrl": "https://admin-proyectos-back.onrender.com/actuator/prometheus",
         "lastError": "",
-        "lastScrape": "2026-12-04T20:53:10.07444395Z",
-        "lastScrapeDuration": 0.415690022,
+        "lastScrape": "2026-12-04T21:15:09.950476454Z",
+        "lastScrapeDuration": 0.216425989,
         "health": "up",
         "scrapeInterval": "1m",
         "scrapeTimeout": "15s"
-      },
-      {
-        "discoveredLabels": {
-          "__address__": "https://admin-proyectos-back.onrender.com/healthz",
-          "__always_scrape_classic_histograms__": "false",
-          "__convert_classic_histograms_to_nhcb__": "false",
-          "__metrics_path__": "/probe",
-          "__param_module": "http_2xx",
-          "__scheme__": "http",
-          "__scrape_interval__": "1m30s",
-          "__scrape_native_histograms__": "false",
-          "__scrape_timeout__": "1m5s",
-          "job": "gestor-availability",
-          "service": "backend"
-        },
-        "labels": {
-          "instance": "https://admin-proyectos-back.onrender.com/healthz",
-          "job": "gestor-availability",
-          "service": "backend"
-        },
-        "scrapePool": "gestor-availability",
-        "scrapeUrl": "http://blackbox:9115/probe?module=http_2xx&target=https%3A%2F%2Fadmin-proyectos-back.onrender.com%2Fhealthz",
-        "globalUrl": "http://blackbox:9115/probe?module=http_2xx&target=https%3A%2F%2Fadmin-proyectos-back.onrender.com%2Fhealthz",
-        "lastError": "",
-        "lastScrape": "2026-12-04T20:52:40.56332456Z",
-        "lastScrapeDuration": 0.32323537,
-        "health": "up",
-        "scrapeInterval": "1m30s",
-        "scrapeTimeout": "1m5s"
       },
       {
         "discoveredLabels": {
@@ -114,8 +85,37 @@
         "scrapeUrl": "http://blackbox:9115/probe?module=http_2xx&target=https%3A%2F%2Fadmin-proyectos-front.onrender.com%2Fhealthz",
         "globalUrl": "http://blackbox:9115/probe?module=http_2xx&target=https%3A%2F%2Fadmin-proyectos-front.onrender.com%2Fhealthz",
         "lastError": "",
-        "lastScrape": "2026-12-04T20:53:04.809417131Z",
-        "lastScrapeDuration": 0.370302721,
+        "lastScrape": "2026-12-04T21:14:04.691060973Z",
+        "lastScrapeDuration": 0.314504193,
+        "health": "up",
+        "scrapeInterval": "1m30s",
+        "scrapeTimeout": "1m5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "https://admin-proyectos-back.onrender.com/healthz",
+          "__always_scrape_classic_histograms__": "false",
+          "__convert_classic_histograms_to_nhcb__": "false",
+          "__metrics_path__": "/probe",
+          "__param_module": "http_2xx",
+          "__scheme__": "http",
+          "__scrape_interval__": "1m30s",
+          "__scrape_native_histograms__": "false",
+          "__scrape_timeout__": "1m5s",
+          "job": "gestor-availability",
+          "service": "backend"
+        },
+        "labels": {
+          "instance": "https://admin-proyectos-back.onrender.com/healthz",
+          "job": "gestor-availability",
+          "service": "backend"
+        },
+        "scrapePool": "gestor-availability",
+        "scrapeUrl": "http://blackbox:9115/probe?module=http_2xx&target=https%3A%2F%2Fadmin-proyectos-back.onrender.com%2Fhealthz",
+        "globalUrl": "http://blackbox:9115/probe?module=http_2xx&target=https%3A%2F%2Fadmin-proyectos-back.onrender.com%2Fhealthz",
+        "lastError": "",
+        "lastScrape": "2026-12-04T21:15:10.437152026Z",
+        "lastScrapeDuration": 0.228929159,
         "health": "up",
         "scrapeInterval": "1m30s",
         "scrapeTimeout": "1m5s"

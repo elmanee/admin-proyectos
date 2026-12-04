@@ -6,32 +6,32 @@ herramientas de observabilidad funcionan en el equipo del estudiante.
 
 ```mermaid
 flowchart TD
-    U[Usuario] -->|HTTPS| F[Frontend Spring Boot y Thymeleaf en Render]
-    F -->|HTTPS REST y JSON| B[Backend Spring Boot en Render]
-    B -->|JDBC y TLS verify-full| D[(TiDB Cloud)]
-    G[GitHub main] -->|consulta cada 2 minutos| J[Jenkins gestor-release]
-    J --> P[Política de secretos y datos SQL]
-    P --> Q[Frontend, backend y database: mismo SHA]
-    Q --> T[Compilación, JUnit, JaCoCo, JavaScript y c8]
-    T --> S[SonarQube SAST y Quality Gate; Trivy y SBOM]
-    S -->|tres SUCCESS y SHA coincidente| H[Deploy Hooks privados con ref SHA]
+    U["Usuario"] -->|HTTPS| F["Frontend Spring Boot y Thymeleaf en Render"]
+    F -->|HTTPS REST y JSON| B["Backend Spring Boot en Render"]
+    B -->|JDBC y TLS verify-full| D[("TiDB Cloud")]
+    G["GitHub main"] -->|consulta cada 2 minutos| J["Jenkins gestor-release"]
+    J --> P["Política de secretos y datos SQL"]
+    P --> Q["Frontend, backend y database: mismo SHA"]
+    Q --> T["Compilación, JUnit, JaCoCo, JavaScript y c8"]
+    T --> S["SonarQube SAST y Quality Gate; Trivy y SBOM"]
+    S -->|tres SUCCESS y SHA coincidente| H["Deploy Hooks privados con ref SHA"]
     H --> F
     H --> B
-    Y[Blueprint render.yaml versionado] -->|sincronización de infraestructura revisada| R[Configuración de servicios Render]
+    Y["Blueprint render.yaml versionado"] -->|sincronización de infraestructura revisada| R["Configuración de servicios Render"]
     R --> F
     R --> B
-    F -->|Prometheus protegido con Bearer| M[Prometheus local]
+    F -->|Prometheus protegido con Bearer| M["Prometheus local"]
     B -->|Prometheus protegido con Bearer| M
-    X[Blackbox HTTP y TLS] -->|healthz| F
+    X["Blackbox HTTP y TLS"] -->|healthz| F
     X -->|healthz| B
     X --> M
-    M --> V[Grafana y alertas de umbral]
-    F --> L[Logs JSON en Render]
+    M --> V["Grafana y alertas de umbral"]
+    F --> L["Logs JSON en Render"]
     B --> L
-    R --> N[Correo Render: fallos de servicio o despliegue]
-    K[k6 local: máximo 3 usuarios] -->|GET login| F
+    R --> N["Correo Render: fallos de servicio o despliegue"]
+    K["k6 local: máximo 3 usuarios"] -->|GET login| F
     K -->|GET buscarProyecto ID 0| B
-    V --> E[Revisión de métricas y errores]
+    V --> E["Revisión de métricas y errores"]
     L --> E
     E -->|diagnóstico, corrección y nuevo commit| G
 ```

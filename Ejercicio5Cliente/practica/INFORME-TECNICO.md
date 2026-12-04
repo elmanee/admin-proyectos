@@ -68,6 +68,8 @@ en el alcance. La prueba MariaDbIT usa gestor_ci aislada, nunca la base de usuar
 
 SonarQube realiza análisis estático del código; Trivy examina dependencias,
 secretos y configuraciones. Una puerta Passed no equivale a cero avisos.
+La corrección del 4 de diciembre se verificó con 19 pruebas JavaScript y
+gestor-release #6 SUCCESS, junto con frontend #11, backend #10 y database #12.
 Los informes históricos mantienen dos CVE críticos de dependencias
 CVE-2026-47884 y CVE-2026-47890, justificados para la configuración revisada
 por no activar XSLT ni fragmentos SSE; SecurityConfigurationTest apoya esa

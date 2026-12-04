@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "source": "npm test local y gestor-frontend #11",
+  "tests": 19,
+  "passed": 19,
+  "failed": 0,
+  "lineCoverage": 100,
+  "functionCoverage": 100,
+  "branchCoverage": 96.8
+}

@@ -1,0 +1,5 @@
+Ejecucion gestor-release #6, commit eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805
+http://localhost:8080/job/gestor-release/6/console
+[2026-12-04T21:05:01.816Z] + /var/jenkins_home/tools/node/bin/node Ejercicio5Cliente/ci/repository-security.cjs
+[2026-12-04T21:05:02.731Z] PASS: revisión de archivos versionados actuales sin datos SQL de usuarios, archivos privados ni firmas de credenciales conocidas. El historial se revisa por separado.
+Finished: SUCCESS

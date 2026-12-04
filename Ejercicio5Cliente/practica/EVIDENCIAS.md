@@ -36,9 +36,10 @@ presentarse como escaneos nuevos de la última corrección.
 
 ## Anexos verificables
 
-- [evidencias/approved-release.json](evidencias/approved-release.json) (553 bytes).
+- [evidencias/approved-release.json](evidencias/approved-release.json) (554 bytes).
 - [evidencias/cloud-http.json](evidencias/cloud-http.json) (629 bytes).
-- [evidencias/gestor-backend-jacoco.xml](evidencias/gestor-backend-jacoco.xml) (63155 bytes).
+- [evidencias/control-seguridad-jenkins.txt](evidencias/control-seguridad-jenkins.txt) (458 bytes).
+- [evidencias/gestor-backend-jacoco.xml](evidencias/gestor-backend-jacoco.xml) (63156 bytes).
 - [evidencias/gestor-backend-pruebas.json](evidencias/gestor-backend-pruebas.json) (108 bytes).
 - [evidencias/gestor-backend-quality-gate.json](evidencias/gestor-backend-quality-gate.json) (1439 bytes).
 - [evidencias/gestor-database-jacoco.xml](evidencias/gestor-database-jacoco.xml) (63240 bytes).
@@ -58,9 +59,10 @@ presentarse como escaneos nuevos de la última corrección.
 - [evidencias/historico/iac-render-2026-12-02.json](evidencias/historico/iac-render-2026-12-02.json) (3952 bytes).
 - [evidencias/historico/metricas-reales-2026-12-02.json](evidencias/historico/metricas-reales-2026-12-02.json) (1813 bytes).
 - [evidencias/historico/proteccion-metricas-2026-12-02.json](evidencias/historico/proteccion-metricas-2026-12-02.json) (342 bytes).
-- [evidencias/jenkins-ejecuciones.json](evidencias/jenkins-ejecuciones.json) (1729 bytes).
+- [evidencias/javascript-verificacion.json](evidencias/javascript-verificacion.json) (211 bytes).
+- [evidencias/jenkins-ejecuciones.json](evidencias/jenkins-ejecuciones.json) (1731 bytes).
 - [evidencias/prometheus-alerts.json](evidencias/prometheus-alerts.json) (65 bytes).
-- [evidencias/prometheus-targets.json](evidencias/prometheus-targets.json) (5196 bytes).
+- [evidencias/prometheus-targets.json](evidencias/prometheus-targets.json) (5199 bytes).
 - [evidencias/render-deployments.json](evidencias/render-deployments.json) (343 bytes).
 - [evidencias/rendimiento/execution.json](evidencias/rendimiento/execution.json) (476 bytes).
 - [evidencias/rendimiento/k6-summary.json](evidencias/rendimiento/k6-summary.json) (12814 bytes).

@@ -1,63 +1,63 @@
 {
-  "exportedUtc": "2026-12-04T20:54:07.0517847+00:00",
   "runs": [
     {
       "job": "gestor-release",
-      "number": 5,
+      "number": 6,
       "result": "SUCCESS",
       "building": false,
-      "url": "http://localhost:8080/job/gestor-release/5/",
-      "timestamp": 1796274540297,
-      "durationMs": 343767,
+      "url": "http://localhost:8080/job/gestor-release/6/",
+      "timestamp": 1796418292654,
+      "durationMs": 490644,
       "parameters": []
     },
     {
       "job": "gestor-frontend",
-      "number": 10,
+      "number": 11,
       "result": "SUCCESS",
       "building": false,
-      "url": "http://localhost:8080/job/gestor-frontend/10/",
-      "timestamp": 1796274555316,
-      "durationMs": 300041,
+      "url": "http://localhost:8080/job/gestor-frontend/11/",
+      "timestamp": 1796418312648,
+      "durationMs": 387366,
       "parameters": [
         {
           "_class": "hudson.model.StringParameterValue",
           "name": "GIT_COMMIT_SHA",
-          "value": "f447bbe36af4706e0b83e21881ff87bae653aa10"
+          "value": "eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805"
         }
       ]
     },
     {
       "job": "gestor-backend",
-      "number": 9,
+      "number": 10,
       "result": "SUCCESS",
       "building": false,
-      "url": "http://localhost:8080/job/gestor-backend/9/",
-      "timestamp": 1796274555336,
-      "durationMs": 324090,
+      "url": "http://localhost:8080/job/gestor-backend/10/",
+      "timestamp": 1796418312657,
+      "durationMs": 326038,
       "parameters": [
         {
           "_class": "hudson.model.StringParameterValue",
           "name": "GIT_COMMIT_SHA",
-          "value": "f447bbe36af4706e0b83e21881ff87bae653aa10"
+          "value": "eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805"
         }
       ]
     },
     {
       "job": "gestor-database",
-      "number": 11,
+      "number": 12,
       "result": "SUCCESS",
       "building": false,
-      "url": "http://localhost:8080/job/gestor-database/11/",
-      "timestamp": 1796274555350,
-      "durationMs": 192962,
+      "url": "http://localhost:8080/job/gestor-database/12/",
+      "timestamp": 1796418312666,
+      "durationMs": 465257,
       "parameters": [
         {
           "_class": "hudson.model.StringParameterValue",
           "name": "GIT_COMMIT_SHA",
-          "value": "f447bbe36af4706e0b83e21881ff87bae653aa10"
+          "value": "eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805"
         }
       ]
     }
-  ]
+  ],
+  "exportedUtc": "2026-12-04T21:15:15.2357181+00:00"
 }

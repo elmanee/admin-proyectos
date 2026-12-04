@@ -1,14 +1,14 @@
 [
   {
     "service": "backend",
-    "commit": "f447bbe36af4706e0b83e21881ff87bae653aa10",
-    "deployId": "dep-dc8flg7avr4c73bjuotg",
+    "commit": "eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805",
+    "deployId": "dep-dc9ipn8jo6nc73aqv1ug",
     "status": "REQUESTED"
   },
   {
     "service": "frontend",
-    "commit": "f447bbe36af4706e0b83e21881ff87bae653aa10",
-    "deployId": "dep-dc8flg29lscs7384icog",
+    "commit": "eb9f7e28a4149c0cb697cc5d9e8ac9dd4caff805",
+    "deployId": "dep-dc9ipnbm8hqs73blhvng",
     "status": "REQUESTED"
   }
 ]
