@@ -1,0 +1,23 @@
+{
+  "commit": "f447bbe36af4706e0b83e21881ff87bae653aa10",
+  "checks": [
+    {
+      "job": "gestor-frontend",
+      "build": "10",
+      "commit": "f447bbe36af4706e0b83e21881ff87bae653aa10",
+      "result": "SUCCESS"
+    },
+    {
+      "job": "gestor-backend",
+      "build": "9",
+      "commit": "f447bbe36af4706e0b83e21881ff87bae653aa10",
+      "result": "SUCCESS"
+    },
+    {
+      "job": "gestor-database",
+      "build": "11",
+      "commit": "f447bbe36af4706e0b83e21881ff87bae653aa10",
+      "result": "SUCCESS"
+    }
+  ]
+}

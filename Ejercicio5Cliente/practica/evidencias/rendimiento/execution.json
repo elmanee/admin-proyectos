@@ -1,0 +1,10 @@
+{
+  "startedUtc": "2026-12-03T05:03:42.9337981+00:00",
+  "endedUtc": "2026-12-03T05:05:29.9440112+00:00",
+  "localTimezone": "America/Mexico_City",
+  "repositoryCommit": "15231a396ec26035cb35b2ebaf5a7b6110136fe0",
+  "image": "grafana/k6:2.4.0",
+  "exitCode": 0,
+  "scriptSha256": "0662527DAE45FB539CE6AAEF9EC89E3EE695EC68925399C4D84AAEECD5E46ABC",
+  "note": "Carga HTTP externa de solo lectura; no es prueba de capacidad maxima, navegador ni flujos autenticados."
+}

@@ -1,0 +1,41 @@
+{
+  "status": "success",
+  "data": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "GestorMetricsUnavailable",
+          "environment": "render",
+          "instance": "admin-proyectos-back.onrender.com",
+          "job": "gestor-apps",
+          "service": "backend",
+          "severity": "warning"
+        },
+        "annotations": {
+          "action": "Revisar METRICS_TOKEN, despliegue y conectividad.",
+          "summary": "No se pueden recoger metricas de backend"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-03T04:34:34.00209359Z",
+        "value": "0e+00"
+      },
+      {
+        "labels": {
+          "alertname": "GestorMetricsUnavailable",
+          "environment": "render",
+          "instance": "admin-proyectos-front.onrender.com",
+          "job": "gestor-apps",
+          "service": "frontend",
+          "severity": "warning"
+        },
+        "annotations": {
+          "action": "Revisar METRICS_TOKEN, despliegue y conectividad.",
+          "summary": "No se pueden recoger metricas de frontend"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-03T04:34:34.00209359Z",
+        "value": "0e+00"
+      }
+    ]
+  }
+}

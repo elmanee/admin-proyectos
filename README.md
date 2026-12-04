@@ -1,5 +1,14 @@
 # Gestor de proyectos — actualización a Java 21
 
+> **Estado de la práctica al 4 de diciembre de 2026:** el circuito vigente y sus
+> evidencias están en [la práctica técnica](Ejercicio5Cliente/practica/INFORME-TECNICO.md),
+> [arquitectura](Ejercicio5Cliente/practica/ARQUITECTURA.md) y
+> [demostración](Ejercicio5Cliente/practica/DEMOSTRACION.md).
+> Las secciones siguientes conservan resultados históricos del 19/23 de noviembre;
+> sus diagramas, conteos y jobs no describen por sí solos la entrega actual.
+> Render usa TiDB, entrega condicionada por gestor-release y observabilidad local.
+
+
 Aplicación académica para administrar usuarios, proyectos, tareas, comentarios y asignaciones. Consta de dos aplicaciones Spring Boot: un cliente web con Thymeleaf y una API que guarda la información en MariaDB.
 
 Esta documentación corresponde a los **dos proyectos originales**, `Ejercicio5Cliente` y `Ejercicio5MyAPIGestor`. Las pruebas locales se repitieron el **23 de noviembre de 2026**. Los resultados de Jenkins y SonarQube corresponden a ejecuciones del **19 de noviembre de 2026**, cuyos paneles se capturaron nuevamente el día 23.

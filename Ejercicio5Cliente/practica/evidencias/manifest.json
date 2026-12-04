@@ -1,0 +1,171 @@
+{
+  "reviewDate": "2026-12-04",
+  "scope": "Evidencias tecnicas de la practica; no portafolio ni asistencia",
+  "files": [
+    {
+      "file": "evidencias/approved-release.json",
+      "bytes": 553,
+      "sha256": "803a370110448fa07bd0bab1c50a8ae96e772fd8eb464a6d318b414fde62de7e"
+    },
+    {
+      "file": "evidencias/cloud-http.json",
+      "bytes": 629,
+      "sha256": "c6e5df05de9bd1458937271a986ff03d9e94241be2617f6117a452dc1325d2cc"
+    },
+    {
+      "file": "evidencias/gestor-backend-jacoco.xml",
+      "bytes": 63155,
+      "sha256": "24cd2ac580ee3b9c108ae635d1a9d833f26d68910c9d1db248f710223c5850e9"
+    },
+    {
+      "file": "evidencias/gestor-backend-pruebas.json",
+      "bytes": 108,
+      "sha256": "648ac83c8e434977a731bcc0637419030f90c456ee71eaa24a99d9d5af193b94"
+    },
+    {
+      "file": "evidencias/gestor-backend-quality-gate.json",
+      "bytes": 1439,
+      "sha256": "b2da0b3fd8cb71fa291dddf5258cb5ed9e4f3b2b61742e3d2335f076cdaa199b"
+    },
+    {
+      "file": "evidencias/gestor-database-jacoco.xml",
+      "bytes": 63240,
+      "sha256": "9e1b466c2f58802679b02fba317b093afe29ebd2f173430983e26bb3c6f5ab79"
+    },
+    {
+      "file": "evidencias/gestor-database-pruebas.json",
+      "bytes": 108,
+      "sha256": "648ac83c8e434977a731bcc0637419030f90c456ee71eaa24a99d9d5af193b94"
+    },
+    {
+      "file": "evidencias/gestor-database-quality-gate.json",
+      "bytes": 1236,
+      "sha256": "6ac7f1969d874a680658302359149fd75ca27e82ed8683409fc3af845b403337"
+    },
+    {
+      "file": "evidencias/gestor-frontend-jacoco.xml",
+      "bytes": 48515,
+      "sha256": "b775bd69b6c3e5ebc4b6692bb11387dd92caca6199927ae00f3286f95178fc1b"
+    },
+    {
+      "file": "evidencias/gestor-frontend-pruebas.json",
+      "bytes": 108,
+      "sha256": "d538525039399585039beda9bdc393085056b94f16dc04e4601d07472f21ad89"
+    },
+    {
+      "file": "evidencias/gestor-frontend-quality-gate.json",
+      "bytes": 1438,
+      "sha256": "1823a318dc71de07af07c30394ad0033e60a18d3a92f4d4cb6148983f32847f2"
+    },
+    {
+      "file": "evidencias/grafana-dashboard.json",
+      "bytes": 13325,
+      "sha256": "c791b5f316b3f66a2dc53657577d8ed61ea10633ecbb150596c78c5b15c5b3b4"
+    },
+    {
+      "file": "evidencias/historico/alertas-firing-2026-12-02.json",
+      "bytes": 1242,
+      "sha256": "47d8f4ff006b87826238b64804b62c86ec90f38ec4c5e0863f6b08711ae396ec"
+    },
+    {
+      "file": "evidencias/historico/alertas-recuperadas-2026-12-02.json",
+      "bytes": 66,
+      "sha256": "56437f0072fae0db2b3fc9955605cd1c3c09fa6e4a849608b411a179cbf0c5f6"
+    },
+    {
+      "file": "evidencias/historico/backend-dependencias.json",
+      "bytes": 49773,
+      "sha256": "0f12f72e9d1d02fe54ec556fc6f66cd4aebfad8eb9b1a24790b26aff3ed1e2bf"
+    },
+    {
+      "file": "evidencias/historico/backend-trivy.json",
+      "bytes": 45355,
+      "sha256": "6eabc6437290b740adfebf5e9f4926724fa9fd5fb7ef48f7582031b1039bae92"
+    },
+    {
+      "file": "evidencias/historico/database-trivy.json",
+      "bytes": 45355,
+      "sha256": "f46862a1cb46f500a09fe30d9026bc8aa01dc3437bdc3b09e3fb2e5e59f18eab"
+    },
+    {
+      "file": "evidencias/historico/frontend-dependencias.json",
+      "bytes": 33927,
+      "sha256": "7c917a8a059713512b37fdeda9d229f3bce65a3fd1532943c2b83e45804ab6b1"
+    },
+    {
+      "file": "evidencias/historico/frontend-trivy.json",
+      "bytes": 31468,
+      "sha256": "45806a5ac469ae3e7f6f957e5b15ab74433af2f3798bfa99eae484b96e5a4b28"
+    },
+    {
+      "file": "evidencias/historico/iac-render-2026-12-02.json",
+      "bytes": 3952,
+      "sha256": "f924bc0b5eb2b24ef3f1f1736e45ffa17bee6826495e7779c0ed36521ddbd2bf"
+    },
+    {
+      "file": "evidencias/historico/metricas-reales-2026-12-02.json",
+      "bytes": 1813,
+      "sha256": "007c2439c34e8d2afed8a4354f6d8731c9ff8f1c94d3e259a4e667abd804d13c"
+    },
+    {
+      "file": "evidencias/historico/proteccion-metricas-2026-12-02.json",
+      "bytes": 342,
+      "sha256": "9aa4029a27b28f3c0708ecf1ed7f63818d23ed6d31c9d044a645553e20fa004a"
+    },
+    {
+      "file": "evidencias/jenkins-ejecuciones.json",
+      "bytes": 1729,
+      "sha256": "6a6218b3f190ff475760594dbf2ec022ff319ae1c3116ea77f886bd3991380b7"
+    },
+    {
+      "file": "evidencias/prometheus-alerts.json",
+      "bytes": 65,
+      "sha256": "306d6f27cb98cca792ee337f50de9e6c542dfedabb8c4c4047f1194322638176"
+    },
+    {
+      "file": "evidencias/prometheus-targets.json",
+      "bytes": 5196,
+      "sha256": "c2d4803f090401f873275abf0329ef36f1567739df06c09c177f8c8d887d27ff"
+    },
+    {
+      "file": "evidencias/render-deployments.json",
+      "bytes": 343,
+      "sha256": "ec4bc2de54ce7225cf6814f4b2709dfbbb116eb49b0fdd06ef533cdd2a3ef22a"
+    },
+    {
+      "file": "evidencias/rendimiento/execution.json",
+      "bytes": 476,
+      "sha256": "43740624cdc85541ffca0a18698a2e84b644197c8a4ea9adf0492cedf55acb68"
+    },
+    {
+      "file": "evidencias/rendimiento/k6-summary.json",
+      "bytes": 12814,
+      "sha256": "ef25c896617ab32858c1de97e4bea80a5dc9a79cca012dd5e372cb59b833b2c6"
+    },
+    {
+      "file": "evidencias/rendimiento/monitor-after.json",
+      "bytes": 3442,
+      "sha256": "a95aa762d4e8cc7d739da9788179c89c8761cb74464b97f32122662816ea89d0"
+    },
+    {
+      "file": "evidencias/rendimiento/monitor-before.json",
+      "bytes": 3441,
+      "sha256": "a876cfa170d4401642d555514be5c329146062543b0c5c9047152184815663cd"
+    },
+    {
+      "file": "evidencias/rendimiento/monitor-history.json",
+      "bytes": 6369,
+      "sha256": "c723a6121bb291aa84c7628f7a0c9a9f682aa57d519eba8ffd201cc5df3416ab"
+    },
+    {
+      "file": "evidencias/rendimiento/warmup.json",
+      "bytes": 274,
+      "sha256": "59fdd859fc460f3e6f395230073f3b64bc8c5b3b6c453e8dda4b5f1b4f723163"
+    },
+    {
+      "file": "evidencias/saneamiento-dump.json",
+      "bytes": 361,
+      "sha256": "a52b2c968d75310ec731527f4f2ce487e99326fe3eaaf877a8168d0cdc2d0510"
+    }
+  ]
+}

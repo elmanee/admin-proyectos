@@ -11,6 +11,7 @@ pipeline {
                     env.RELEASE_SHA = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
                     currentBuild.description = "Commit ${env.RELEASE_SHA.take(12)}"
                 }
+                sh '/var/jenkins_home/tools/node/bin/node Ejercicio5Cliente/ci/repository-security.cjs'
             }
         }
         stage('Verificar el mismo commit') {

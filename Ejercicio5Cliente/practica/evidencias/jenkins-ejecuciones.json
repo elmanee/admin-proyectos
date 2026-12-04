@@ -1,0 +1,63 @@
+{
+  "exportedUtc": "2026-12-04T20:54:07.0517847+00:00",
+  "runs": [
+    {
+      "job": "gestor-release",
+      "number": 5,
+      "result": "SUCCESS",
+      "building": false,
+      "url": "http://localhost:8080/job/gestor-release/5/",
+      "timestamp": 1796274540297,
+      "durationMs": 343767,
+      "parameters": []
+    },
+    {
+      "job": "gestor-frontend",
+      "number": 10,
+      "result": "SUCCESS",
+      "building": false,
+      "url": "http://localhost:8080/job/gestor-frontend/10/",
+      "timestamp": 1796274555316,
+      "durationMs": 300041,
+      "parameters": [
+        {
+          "_class": "hudson.model.StringParameterValue",
+          "name": "GIT_COMMIT_SHA",
+          "value": "f447bbe36af4706e0b83e21881ff87bae653aa10"
+        }
+      ]
+    },
+    {
+      "job": "gestor-backend",
+      "number": 9,
+      "result": "SUCCESS",
+      "building": false,
+      "url": "http://localhost:8080/job/gestor-backend/9/",
+      "timestamp": 1796274555336,
+      "durationMs": 324090,
+      "parameters": [
+        {
+          "_class": "hudson.model.StringParameterValue",
+          "name": "GIT_COMMIT_SHA",
+          "value": "f447bbe36af4706e0b83e21881ff87bae653aa10"
+        }
+      ]
+    },
+    {
+      "job": "gestor-database",
+      "number": 11,
+      "result": "SUCCESS",
+      "building": false,
+      "url": "http://localhost:8080/job/gestor-database/11/",
+      "timestamp": 1796274555350,
+      "durationMs": 192962,
+      "parameters": [
+        {
+          "_class": "hudson.model.StringParameterValue",
+          "name": "GIT_COMMIT_SHA",
+          "value": "f447bbe36af4706e0b83e21881ff87bae653aa10"
+        }
+      ]
+    }
+  ]
+}

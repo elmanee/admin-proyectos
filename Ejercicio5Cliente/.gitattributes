@@ -1,9 +1,2 @@
-*.pdf binary
-*.mp4 binary
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.zip binary
-mvnw text eol=lf
-Jenkinsfile text eol=lf
-*.groovy text eol=lf
+# Conservar los bytes de los reportes para que el manifiesto SHA256 sea reproducible.
+practica/evidencias/** -text

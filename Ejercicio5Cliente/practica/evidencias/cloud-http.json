@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://admin-proyectos-front.onrender.com/login",
+    "status": 200,
+    "checkedUtc": "2026-12-04T20:54:09.2942032+00:00"
+  },
+  {
+    "url": "https://admin-proyectos-front.onrender.com/healthz",
+    "status": 200,
+    "checkedUtc": "2026-12-04T20:54:09.6162418+00:00"
+  },
+  {
+    "url": "https://admin-proyectos-back.onrender.com/healthz",
+    "status": 200,
+    "checkedUtc": "2026-12-04T20:54:10.0827987+00:00"
+  },
+  {
+    "url": "https://admin-proyectos-back.onrender.com/buscarProyecto?id_proyecto=0",
+    "status": 200,
+    "checkedUtc": "2026-12-04T20:54:13.4245389+00:00"
+  }
+]

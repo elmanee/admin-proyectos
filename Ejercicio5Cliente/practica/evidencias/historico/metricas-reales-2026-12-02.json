@@ -1,0 +1,78 @@
+{
+  "sum by(service)(jvm_memory_used_bytes{job=\"gestor-apps\",area=\"heap\"})": [
+    {
+      "metric": {
+        "service": "backend"
+      },
+      "value": [
+        1796273176.473,
+        "34402784"
+      ]
+    },
+    {
+      "metric": {
+        "service": "frontend"
+      },
+      "value": [
+        1796273176.473,
+        "25889936"
+      ]
+    }
+  ],
+  "process_cpu_usage{job=\"gestor-apps\"}": [
+    {
+      "metric": {
+        "__name__": "process_cpu_usage",
+        "application": "Ejercicio5MyAPIGestor",
+        "environment": "render",
+        "instance": "admin-proyectos-back.onrender.com",
+        "job": "gestor-apps",
+        "service": "backend"
+      },
+      "value": [
+        1796273176.457,
+        "0.2074074074074074"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "process_cpu_usage",
+        "application": "Ejercicio5Cliente",
+        "environment": "render",
+        "instance": "admin-proyectos-front.onrender.com",
+        "job": "gestor-apps",
+        "service": "frontend"
+      },
+      "value": [
+        1796273176.457,
+        "0.9483430799220273"
+      ]
+    }
+  ],
+  "probe_success{job=\"gestor-availability\"}": [
+    {
+      "metric": {
+        "__name__": "probe_success",
+        "instance": "https://admin-proyectos-front.onrender.com/healthz",
+        "job": "gestor-availability",
+        "service": "frontend"
+      },
+      "value": [
+        1796273176.481,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "probe_success",
+        "instance": "https://admin-proyectos-back.onrender.com/healthz",
+        "job": "gestor-availability",
+        "service": "backend"
+      },
+      "value": [
+        1796273176.481,
+        "1"
+      ]
+    }
+  ]
+}

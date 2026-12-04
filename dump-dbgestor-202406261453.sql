@@ -1,3 +1,5 @@
+-- Esquema histórico saneado: sin filas, usuarios ni contraseñas.
+-- Revisado el 4 de diciembre de 2026. Nunca importar datos personales a la entrega.
 -- MySQL dump 10.13  Distrib 8.0.19, for Win64 (x86_64)
 --
 -- Host: localhost    Database: dbgestor

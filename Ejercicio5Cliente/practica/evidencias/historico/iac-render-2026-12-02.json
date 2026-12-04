@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-12-02",
+  "zona_horaria": "America/Mexico_City",
+  "resultado": "APLICADO Y VERIFICADO",
+  "herramienta": "Render Blueprints (IaC declarativa nativa de Render)",
+  "repositorio": "https://github.com/elmanee/admin-proyectos",
+  "archivo": "Ejercicio5MyAPIGestor/infra/render.yaml",
+  "codigo_versionado": "https://github.com/elmanee/admin-proyectos/blob/main/Ejercicio5MyAPIGestor/infra/render.yaml",
+  "commit_introduccion_yaml": "0b4bb86ac59bcdbbe5bf2065e93105e8542c7298",
+  "commit_ejecutado": "a2f04e7025bd019059106bb2f478cdf1dad09fd5",
+  "blueprint": {
+    "nombre": "gestor-iac-gratis",
+    "id": "exs-dc834cs0916s738mk6dg",
+    "url": "https://dashboard.render.com/blueprint/exs-dc834cs0916s738mk6dg/resources",
+    "rama": "main",
+    "auto_sync": true
+  },
+  "ejecucion": {
+    "id": "exe-dc834dk0916s738mk7kg",
+    "url": "https://dashboard.render.com/blueprint/exs-dc834cs0916s738mk6dg/sync/exe-dc834dk0916s738mk7kg",
+    "metodo": "Dashboard: revision del plan, Associate existing services, Deploy Blueprint autorizado por el usuario.",
+    "resultado": "Sincronizacion completada con marca verde; cuatro acciones aprobadas.",
+    "acciones": [
+      "Asociar admin-proyectos-back al Blueprint",
+      "Actualizar Dockerfile path del backend a ./Dockerfile",
+      "Asociar admin-proyectos-front al Blueprint",
+      "Actualizar Dockerfile path del frontend a ./Dockerfile"
+    ]
+  },
+  "recursos": [
+    {
+      "nombre": "admin-proyectos-front",
+      "id": "srv-dc28ik1ksfps73ddbpog",
+      "preexistente": true,
+      "runtime": "docker",
+      "region": "oregon",
+      "plan_declarado": "free",
+      "estado_observado": "Deployed",
+      "deploy_url": "https://dashboard.render.com/web/srv-dc28ik1ksfps73ddbpog/deploys/dep-dc8353vlot8c73faqfug"
+    },
+    {
+      "nombre": "admin-proyectos-back",
+      "id": "srv-dc28i82fngtc73an7cd0",
+      "preexistente": true,
+      "runtime": "docker",
+      "region": "oregon",
+      "plan_declarado": "free",
+      "estado_observado": "Deployed",
+      "deploy_url": "https://dashboard.render.com/web/srv-dc28i82fngtc73an7cd0/deploys/dep-dc8353vlot8c73faqg0g"
+    }
+  ],
+  "verificacion_http": [
+    {
+      "url": "https://admin-proyectos-front.onrender.com/healthz",
+      "status": 200,
+      "cuerpo": "ok"
+    },
+    {
+      "url": "https://admin-proyectos-back.onrender.com/healthz",
+      "status": 200,
+      "cuerpo": "ok"
+    },
+    {
+      "url": "https://admin-proyectos-front.onrender.com/login",
+      "status": 200
+    }
+  ],
+  "alcance": "Configuracion declarativa de frontend y backend de Render: repositorio, rama, directorio, Dockerfile/contexto, plan, region, auto-deploy, healthcheck y variables. Se adoptaron servicios existentes, sin duplicarlos.",
+  "base_datos": "TiDB Cloud permanece como dependencia externa; este Blueprint configura el consumo desde el backend, pero no aprovisiona TiDB ni crea sus tablas.",
+  "secretos": "DB_URL, DB_USER y DB_PASSWORD se declaran con sync:false; se conservaron los valores privados existentes. No se copiaron al YAML ni a esta evidencia.",
+  "limite_healthcheck": "/healthz comprueba HTTP; no ejecuta una consulta a la base en cada llamada. En el nuevo arranque se observo HikariPool iniciado con conexion y el despliegue finalizo Deployed.",
+  "reproduccion": [
+    "Mostrar el YAML versionado en GitHub y justificar Render Blueprints como herramienta IaC.",
+    "Abrir gestor-iac-gratis en Render y mostrar Settings: main, ruta del archivo y Auto Sync Yes.",
+    "Mostrar Syncs y el detalle de la ejecucion exitosa vinculada al commit.",
+    "Mostrar Resources: los dos servicios originales Deployed.",
+    "Para una nueva ejecucion, usar Manual sync; para cambios de configuracion, editar el YAML, hacer commit/push, revisar la sincronizacion y comprobar los servicios.",
+    "Al replicar en otro entorno, revisar nombres, plan y region y suministrar las credenciales privadas de TiDB fuera de Git."
+  ]
+}

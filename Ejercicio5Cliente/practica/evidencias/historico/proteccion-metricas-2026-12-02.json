@@ -1,0 +1,18 @@
+[
+  {
+    "service": "front",
+    "authorizedHttp": 200,
+    "anonymousHttp": 404,
+    "envEndpointHttp": 404,
+    "jvmMetrics": true,
+    "cpuMetrics": true
+  },
+  {
+    "service": "back",
+    "authorizedHttp": 200,
+    "anonymousHttp": 404,
+    "envEndpointHttp": 404,
+    "jvmMetrics": true,
+    "cpuMetrics": true
+  }
+]
